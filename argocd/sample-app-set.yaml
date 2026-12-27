@@ -1,0 +1,37 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: sample-app-set
+  namespace: argocd
+spec:
+  goTemplate: true
+  goTemplateOptions: ["missingkey=error"]
+  # 환경 목록: 1줄당 Application 1개 생성
+  generators:
+    - list:
+        elements:
+          - env: dev
+          - env: prod
+  # Application의 틀: {{.env}} 자리에 dev, prod가 들어감
+  template:
+    metadata:
+      name: 'sample-app-{{.env}}'
+    spec:
+      project: default
+      source:
+        repoURL: https://github.com/beenlee1999/cicd-lab.git
+        targetRevision: main
+        path: charts/sample-app
+        helm:
+          # 19-1에서 만든 환경별 값 파일
+          valueFiles:
+            - 'values-{{.env}}.yaml'
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: 'sample-{{.env}}'
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+          - CreateNamespace=true

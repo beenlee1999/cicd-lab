@@ -1,0 +1,9 @@
+# prod 환경에서만 다른 값
+replicaCount: 2
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 64Mi
+  limits:
+    memory: 128Mi

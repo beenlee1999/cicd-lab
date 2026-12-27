@@ -1,0 +1,9 @@
+# dev 환경에서만 다른 값
+replicaCount: 1
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 32Mi
+  limits:
+    memory: 64Mi
