@@ -1,5 +1,5 @@
 # dev 환경에서만 다른 값
-replicaCount: 1
+replicaCount: 3
 
 resources:
   requests:
