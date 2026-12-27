@@ -8,4 +8,4 @@ resources:
   limits:
     memory: 128Mi
 image:
-  tag: "31ceddb"
+  tag: "91c81f6"
