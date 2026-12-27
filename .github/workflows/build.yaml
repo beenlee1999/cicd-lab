@@ -37,10 +37,15 @@ jobs:
           push: true
           tags: ${{ env.IMAGE }}:${{ env.TAG }}
 
-      - name: values.yaml 이미지 태그 갱신
+      #- name: values.yaml 이미지 태그 갱신
+        #run: |
+          #sed -i "s|^  repository: .*|  repository: ${IMAGE}|" charts/sample-app/values.yaml
+          #sed -i "s|^  tag: .*|  tag: \"${TAG}\"|" charts/sample-app/values.yaml
+
+      - name: values.yaml 이미지 태그 갱신-> 승격으로 dev부터 이미지 갱신
         run: |
           sed -i "s|^  repository: .*|  repository: ${IMAGE}|" charts/sample-app/values.yaml
-          sed -i "s|^  tag: .*|  tag: \"${TAG}\"|" charts/sample-app/values.yaml
+          sed -i "s|^  tag: .*|  tag: \"${TAG}\"|" charts/sample-app/values-dev.yaml
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -am "deploy: sample-app ${TAG}"
