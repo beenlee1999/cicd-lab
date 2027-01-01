@@ -22,7 +22,7 @@ notifications:
 
   triggers:
     trigger.on-deployed: |
-      - when: app.status.operationState != nil and app.status.operationState.phase == 'Succeeded' and app.status.health.status == 'Healthy'
+      - when: app.status.operationState != nil and app.status.operationState.phase == 'Succeeded' and app.status.health.status == 'Healthy' and app.status.reconciledAt > app.status.operationState.finishedAt
         oncePer: app.status.operationState.syncResult.revision
         send: [app-deployed]
     trigger.on-degraded: |
