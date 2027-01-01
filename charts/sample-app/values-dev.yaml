@@ -8,4 +8,4 @@ resources:
   limits:
     memory: 64Mi
 image:
-  tag: "91c81f6"
+  tag: "does-not-exist"
