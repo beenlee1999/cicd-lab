@@ -4,3 +4,34 @@ dex:
 server:
   service:
     type: NodePort
+
+notifications:
+  notifiers:
+    service.slack: |
+      token: $slack-token
+
+  templates:
+    template.app-deployed: |
+      message: |
+        :white_check_mark: {{.app.metadata.name}} 배포 완료
+        버전: {{.app.status.summary.images}}
+    template.app-degraded: |
+      message: |
+        :red_circle: {{.app.metadata.name}} 장애 발생 (Degraded)
+        버전: {{.app.status.summary.images}}
+
+  triggers:
+    trigger.on-deployed: |
+      - when: app.status.operationState != nil and app.status.operationState.phase == 'Succeeded' and app.status.health.status == 'Healthy'
+        oncePer: app.status.operationState.syncResult.revision
+        send: [app-deployed]
+    trigger.on-degraded: |
+      - when: app.status.health.status == 'Degraded'
+        send: [app-degraded]
+
+  subscriptions:
+    - recipients:
+        - slack:argocd-alerts
+      triggers:
+        - on-deployed
+        - on-degraded
